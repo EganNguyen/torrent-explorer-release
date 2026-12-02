@@ -5,7 +5,7 @@ private; only release binaries and their checksums live here.
 
 ## Install
 
-### Homebrew (Apple Silicon, recommended)
+### Homebrew (macOS, Apple Silicon)
 
 ```bash
 brew tap EganNguyen/torrent-explorer
@@ -16,6 +16,16 @@ brew install --cask torrent-explorer
 Homebrew quarantines downloads, so the cask removes that flag from the
 installed app; it opens without a Gatekeeper prompt. `brew trust` is required
 by current Homebrew for third-party taps.
+
+### Scoop (Windows)
+
+```powershell
+scoop bucket add torrent-explorer https://github.com/EganNguyen/scoop-torrent-explorer
+scoop install torrent-explorer
+```
+
+Per-user install, no admin prompt. The archive ships the app and its `player\`
+folder together.
 
 ### macOS (Apple Silicon, DMG)
 1. Download `TorrentExplorer-macos-arm64.dmg`.
@@ -30,7 +40,7 @@ by current Homebrew for third-party taps.
 If the app was already moved to Trash by the dialog, drag it out of the DMG
 again first.
 
-### Windows (64-bit)
+### Windows (64-bit, installer or portable ZIP)
 1. Download `TorrentExplorer-amd64-installer.exe` for a per-user install with
    no admin prompt, or
 2. Download `TorrentExplorer-Windows-amd64.zip` / `TorrentExplorer-Windows-arm64.zip`
