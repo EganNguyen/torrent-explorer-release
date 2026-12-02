@@ -5,7 +5,19 @@ private; only release binaries and their checksums live here.
 
 ## Install
 
-### macOS (Apple Silicon)
+### Homebrew (Apple Silicon, recommended)
+
+```bash
+brew tap EganNguyen/torrent-explorer
+brew trust EganNguyen/torrent-explorer
+brew install --cask torrent-explorer
+```
+
+Homebrew quarantines downloads, so the cask removes that flag from the
+installed app; it opens without a Gatekeeper prompt. `brew trust` is required
+by current Homebrew for third-party taps.
+
+### macOS (Apple Silicon, DMG)
 1. Download `TorrentExplorer-macos-arm64.dmg`.
 2. Open it and drag Torrent Explorer into Applications.
 3. The build is ad-hoc signed and **not notarized**, so the first launch of a
@@ -13,8 +25,7 @@ private; only release binaries and their checksums live here.
    - **macOS 15+**: System Settings -> Privacy & Security -> Security ->
      **Open Anyway**, then confirm.
    - **Older macOS**: right-click the app -> **Open** -> **Open**.
-   - Terminal alternative (removes the download quarantine flag):
-     `xattr -dr com.apple.quarantine /Applications/torrentexplorer.app`
+   - Terminal alternative: `xattr -dr com.apple.quarantine /Applications/torrentexplorer.app`
 
 If the app was already moved to Trash by the dialog, drag it out of the DMG
 again first.
