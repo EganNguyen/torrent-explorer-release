@@ -8,8 +8,16 @@ private; only release binaries and their checksums live here.
 ### macOS (Apple Silicon)
 1. Download `TorrentExplorer-macos-arm64.dmg`.
 2. Open it and drag Torrent Explorer into Applications.
-3. First launch: right-click the app and choose **Open** (the build is ad-hoc
-   signed, not notarized).
+3. The build is ad-hoc signed and **not notarized**, so the first launch of a
+   downloaded copy is blocked by Gatekeeper. Allow it once:
+   - **macOS 15+**: System Settings -> Privacy & Security -> Security ->
+     **Open Anyway**, then confirm.
+   - **Older macOS**: right-click the app -> **Open** -> **Open**.
+   - Terminal alternative (removes the download quarantine flag):
+     `xattr -dr com.apple.quarantine /Applications/torrentexplorer.app`
+
+If the app was already moved to Trash by the dialog, drag it out of the DMG
+again first.
 
 ### Windows (64-bit)
 1. Download `TorrentExplorer-amd64-installer.exe` for a per-user install with
@@ -23,6 +31,6 @@ private; only release binaries and their checksums live here.
 - Playback uses a bundled mpv (GPLv2 or later). Its license and source
   reference are shipped inside the app under `player/`.
 - Verify downloads against `SHA256SUMS.txt`.
-- Builds are not code-signed or notarized yet, so SmartScreen and Gatekeeper may
-  warn on first launch.
+- Windows builds are not code-signed yet, so SmartScreen may warn on first
+  launch.
 - Source code is not published in this repository.
